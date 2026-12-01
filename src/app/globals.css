@@ -1,0 +1,239 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@font-face {
+  font-family: "Geist";
+  src: url("/fonts/geist/Geist-VariableFont_wght.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist";
+  src: url("/fonts/geist/Geist-Italic-VariableFont_wght.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Kalam";
+  src: url("/fonts/kalam/Kalam-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Kalam";
+  src: url("/fonts/kalam/Kalam-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root,
+[data-mood="default"] {
+  --bg-page: #efefef;
+  --bg-surface: rgba(255, 255, 255, 0.85);
+  --bg-surface-muted: #e5e5ea;
+  --bg-dark: #141418;
+  --text-primary: #141418;
+  --text-secondary: #52525b;
+  --text-on-dark: #f4f4f5;
+  --accent-1: #74a9f0;
+  --accent-2: #c9b8ea;
+  --accent-3: #e98bd0;
+  --accent-4: #f76b9e;
+  --accent-5: #ffc4a8;
+  --accent-6: #fff3a8;
+  --orb-gradient: radial-gradient(
+    ellipse at 50% 48%,
+    rgba(255, 243, 168, 0.95) 0%,
+    rgba(255, 196, 168, 0.9) 22%,
+    rgba(253, 239, 250, 0.9) 36%,
+    rgba(255, 228, 238, 0.88) 48%,
+    rgba(233, 139, 208, 0.85) 62%,
+    rgba(247, 107, 158, 0.78) 74%,
+    rgba(201, 184, 234, 0.85) 85%,
+    rgba(116, 169, 240, 0.82) 94%,
+    rgba(239, 239, 239, 0) 100%
+  );
+  --border-subtle: rgba(20, 20, 24, 0.08);
+}
+
+[data-theme="dark"] {
+  --bg-page: #0c0c10;
+  --bg-surface: rgba(24, 24, 30, 0.82);
+  --bg-surface-muted: #1b1b22;
+  --bg-dark: #070709;
+  --text-primary: #f4f4f6;
+  --text-secondary: #a1a1aa;
+  --text-on-dark: #f4f4f6;
+  --border-subtle: rgba(255, 255, 255, 0.1);
+  --orb-gradient: radial-gradient(
+    ellipse at 50% 48%,
+    rgba(255, 243, 168, 0.36) 0%,
+    rgba(255, 196, 168, 0.32) 22%,
+    rgba(233, 139, 208, 0.35) 48%,
+    rgba(247, 107, 158, 0.32) 66%,
+    rgba(201, 184, 234, 0.34) 80%,
+    rgba(116, 169, 240, 0.32) 92%,
+    rgba(12, 12, 16, 0) 100%
+  );
+}
+
+[data-mood="calm"] {
+  --accent-1: #38bdf8;
+  --accent-2: #2dd4bf;
+  --accent-3: #818cf8;
+  --accent-4: #a7f3d0;
+  --orb-gradient: radial-gradient(
+    ellipse at 50% 48%,
+    rgba(232, 252, 249, 0.94) 0%,
+    rgba(167, 243, 208, 0.85) 28%,
+    rgba(125, 211, 252, 0.82) 55%,
+    rgba(129, 140, 248, 0.78) 78%,
+    rgba(239, 239, 239, 0) 100%
+  );
+}
+
+[data-mood="bold"] {
+  --accent-1: #f76b9e;
+  --accent-2: #f97316;
+  --accent-3: #a855f7;
+  --accent-4: #fff3a8;
+  --orb-gradient: radial-gradient(
+    ellipse at 50% 48%,
+    rgba(255, 243, 168, 0.94) 0%,
+    rgba(255, 196, 168, 0.88) 26%,
+    rgba(247, 107, 158, 0.86) 54%,
+    rgba(168, 85, 247, 0.82) 78%,
+    rgba(239, 239, 239, 0) 100%
+  );
+}
+
+[data-mood="playful"] {
+  --accent-1: #e98bd0;
+  --accent-2: #fff3a8;
+  --accent-3: #34d399;
+  --accent-4: #74a9f0;
+  --orb-gradient: radial-gradient(
+    ellipse at 50% 48%,
+    rgba(255, 243, 168, 0.95) 0%,
+    rgba(167, 243, 208, 0.85) 26%,
+    rgba(233, 139, 208, 0.85) 54%,
+    rgba(116, 169, 240, 0.82) 78%,
+    rgba(239, 239, 239, 0) 100%
+  );
+}
+
+[data-mood="luxurious"] {
+  --accent-1: #d4af37;
+  --accent-2: #ffc4a8;
+  --accent-3: #c9b8ea;
+  --accent-4: #fff3a8;
+  --orb-gradient: radial-gradient(
+    ellipse at 50% 48%,
+    rgba(255, 243, 168, 0.95) 0%,
+    rgba(255, 196, 168, 0.86) 28%,
+    rgba(201, 184, 234, 0.82) 56%,
+    rgba(139, 92, 246, 0.72) 80%,
+    rgba(239, 239, 239, 0) 100%
+  );
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    font-family: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+
+  body {
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    transition: background-color 0.35s ease, color 0.35s ease;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+.font-script {
+  font-family: "Kalam", cursive;
+}
+
+.chroma-gradient-text {
+  background: linear-gradient(
+    115deg,
+    var(--accent-1),
+    var(--accent-2),
+    var(--accent-3),
+    var(--accent-4)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.chroma-gradient-bg {
+  background: linear-gradient(
+    125deg,
+    var(--accent-1),
+    var(--accent-2),
+    var(--accent-3),
+    var(--accent-4),
+    var(--accent-5)
+  );
+}
+
+/* Liquid Glass Switch Thumb */
+.liquid-glass-thumb {
+  background: radial-gradient(
+    circle at 32% 28%,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(255, 255, 255, 0.25) 38%,
+    rgba(255, 255, 255, 0.08) 72%,
+    rgba(255, 255, 255, 0.32) 100%
+  );
+  box-shadow:
+    inset 0 2px 6px rgba(255, 255, 255, 0.75),
+    inset 0 -3px 8px rgba(0, 0, 0, 0.25),
+    0 6px 18px rgba(0, 0, 0, 0.22);
+  backdrop-filter: blur(10px) saturate(160%);
+  -webkit-backdrop-filter: blur(10px) saturate(160%);
+}
+
+/* 3D Card Flip & Tilt Utilities */
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+[data-reduce-motion="true"] * {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
